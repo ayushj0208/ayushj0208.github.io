@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayush Jaiswal — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-initials">AJ</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- THEME TOGGLE -->
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+  <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+  <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/></svg>
+</button>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- CURSOR GLOW -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NOISE -->
+<div class="noise"></div>
+
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#hero" class="nav-logo">AJ</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#skills" onclick="closeNav()">Skills</a></li>
+    <li><a href="#experience" onclick="closeNav()">Experience</a></li>
+    <li><a href="#projects" onclick="closeNav()">Projects</a></li>
+    <li><a href="#education" onclick="closeNav()">Education</a></li>
+    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+  </ul>
+  <div class="nav-toggle" id="navToggle" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content reveal">
+        <span class="hero-tag">Software Engineer &amp; CS Graduate Student</span>
+        <h1 class="hero-name">Hi, I'm <span class="shimmer" id="typedName"></span><span class="type-cursor" id="typeCursor">|</span></h1>
+        <p class="hero-subtitle">Master's student in Computer Science at SMU with experience building full-stack web applications, iOS apps, and machine learning models. I write clean code and care about the details.</p>
+        <div class="hero-social-row">
+          <a href="https://www.linkedin.com/in/ayujaiswal/" target="_blank" rel="noopener" class="social-icon-btn" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452H16.88v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a1.976 1.976 0 1 1 0-3.953 1.976 1.976 0 0 1 0 3.953zm1.707 13.019H3.63V9h3.414v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ayushj@smu.edu" target="_blank" rel="noopener" class="social-icon-btn" aria-label="Gmail">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.907 1.528-1.148C21.69 2.28 24 3.434 24 5.457z"/></svg>
+          </a>
+          <a href="https://github.com/ayushj0208" target="_blank" rel="noopener" class="social-icon-btn" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="https://drive.google.com/file/d/19rCV_LJ4jmX4AIXD-ELL4VsFatNe7hPu/view?usp=sharing" target="_blank" rel="noopener" class="cv-btn">View My CV</a>
+        </div>
+      </div>
+      <div class="hero-card reveal">
+        <div class="card-title">At a Glance</div>
+        <div class="stat-grid">
+          <div class="stat-item"><div class="stat-num" data-count="1" data-suffix="+">0</div><div class="stat-label">Work Experiences</div></div>
+          <div class="stat-item"><div class="stat-num" data-count="4" data-suffix="+">0</div><div class="stat-label">Programming Languages</div></div>
+          <div class="stat-item"><div class="stat-num" data-count="3" data-suffix="">0</div><div class="stat-label">Projects</div></div>
+          <div class="stat-item"><div class="stat-num" data-count="10" data-suffix="+">0</div><div class="stat-label">Technologies</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Expertise</div>
+      <h2 class="section-title">Technical Skills</h2>
+      <p class="section-sub">A strong foundation across frontend, backend, mobile, cloud, and AI/ML — paired with the tools and workflows that modern teams rely on.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3>⚡ Languages</h3>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="--w:92%"></div></div>
+        <div class="tech-chips">
+          <span class="chip">Swift</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Python</span><span class="chip">C#</span><span class="chip">PHP</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>🛠 Frameworks & Tools</h3>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="--w:88%"></div></div>
+        <div class="tech-chips">
+          <span class="chip">SwiftUI</span><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">HTML5</span><span class="chip">CSS3</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>🤖 AI & Machine Learning</h3>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="--w:78%"></div></div>
+        <div class="tech-chips">
+          <span class="chip">Generative AI</span><span class="chip">Prompt Engineering</span><span class="chip">LLMs</span><span class="chip">AI Agents</span><span class="chip">CNNs</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>☁️ Cloud & DevOps</h3>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="--w:82%"></div></div>
+        <div class="tech-chips">
+          <span class="chip">AWS</span><span class="chip">GCP</span><span class="chip">Docker</span><span class="chip">CI/CD</span><span class="chip">GitHub Actions</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>🗄 Databases</h3>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="--w:85%"></div></div>
+        <div class="tech-chips">
+          <span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>🧰 Dev Tools & Workflow</h3>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="--w:90%"></div></div>
+        <div class="tech-chips">
+          <span class="chip">Xcode</span><span class="chip">Git</span><span class="chip">Postman</span><span class="chip">Jira</span><span class="chip">Figma</span><span class="chip">VS Code</span><span class="chip">Jest</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Career</div>
+      <h2 class="section-title">Work Experience</h2>
+      <p class="section-sub">From automating library workflows to building production web apps and deploying ML models — each role has sharpened a different part of my engineering toolkit.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role">Student Library Assistant — Technical Services</div>
+              <div class="timeline-company">Southern Methodist University</div>
+            </div>
+            <div class="timeline-date">Mar 2025 — Present</div>
+          </div>
+          <ul class="timeline-bullets">
+            <li>Maintained and updated library records using ALMA, ensuring accurate data entry and organized catalog information</li>
+            <li>Supported technical services operations by tracking, organizing, and reviewing library data in Microsoft Excel</li>
+            <li>Organized library materials according to classification standards to improve accessibility and workflow</li>
+            <li>Ensured records, materials, and shelves remained accurate and up to date across day-to-day operations</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role">Web Development Intern</div>
+              <div class="timeline-company">Pillcare Services</div>
+            </div>
+            <div class="timeline-date">Jul 2022 — Dec 2022</div>
+          </div>
+          <ul class="timeline-bullets">
+            <li>Built scalable front-end applications using React.js, improving UI responsiveness and user engagement</li>
+            <li>Designed and integrated RESTful APIs with Node.js/Express.js for high-performance backend services</li>
+            <li>Improved application performance by 15% through code optimization and efficient rendering strategies</li>
+            <li>Led version control and sprint execution using GitHub and Jira within Agile development cycles</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role">Machine Learning Intern</div>
+              <div class="timeline-company">TechBeans Solution</div>
+            </div>
+            <div class="timeline-date">Aug 2021 — Oct 2021</div>
+          </div>
+          <ul class="timeline-bullets">
+            <li>Developed CNN-based deep learning models for medical image classification (COVID-19 X-rays)</li>
+            <li>Improved model accuracy by 12% via optimized preprocessing pipelines using Pandas and NumPy</li>
+            <li>Deployed ML models using Flask APIs, enabling real-time inference and testing</li>
+            <li>Documented experimental workflows to ensure reproducibility and cross-team collaboration</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Portfolio</div>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-sub">A selection of projects that reflect my range — from mobile apps and game development to full-stack platforms.</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <span class="project-icon">📱</span>
+        <h3>iOS Step Tracker & Motion Game</h3>
+        <p>A real-time iOS app that blends motion-sensor step tracking with physics-based gameplay using SpriteKit.</p>
+        <ul class="project-highlights">
+          <li>Integrated Core Motion APIs for step tracking and activity recognition</li>
+          <li>Designed scalable UI with persistent storage and smooth interactions</li>
+          <li>Real-time sensor data driving in-game physics</li>
+        </ul>
+        <div class="project-tags">
+          <span class="project-tag">Swift</span><span class="project-tag">SpriteKit</span><span class="project-tag">Core Motion</span>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <span class="project-icon">🃏</span>
+        <h3>Memory Card Matching Game</h3>
+        <p>An interactive card matching game built with SwiftUI, featuring polished animations and persistent scoring.</p>
+        <ul class="project-highlights">
+          <li>Architected with MVVM for clean, efficient state management</li>
+          <li>Smooth animations and transitions for engaging UX</li>
+          <li>Persistent scoring to track user progress over time</li>
+        </ul>
+        <div class="project-tags">
+          <span class="project-tag">SwiftUI</span><span class="project-tag">MVVM</span><span class="project-tag">Xcode</span>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <span class="project-icon">🧠</span>
+        <h3>Online Quiz Competition Platform</h3>
+        <p>A full-stack quiz platform with authentication, admin dashboards, real-time leaderboards, and timed modules.</p>
+        <ul class="project-highlights">
+          <li>Multi-user support with role-based authentication</li>
+          <li>Optimized SQL queries for fast response times at scale</li>
+          <li>Competitive real-time leaderboard system</li>
+        </ul>
+        <div class="project-tags">
+          <span class="project-tag">PHP</span><span class="project-tag">MySQL</span><span class="project-tag">Full-Stack</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Background</div>
+      <h2 class="section-title">Education & Credentials</h2>
+      <p class="section-sub">A solid academic foundation in computer science, backed by professional certifications and published research.</p>
+    </div>
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <div class="degree">M.S. in Computer Science</div>
+        <div class="school">Southern Methodist University — Dallas, TX</div>
+        <div class="edu-date">Aug 2024 — May 2026</div>
+        <div class="badge-row"><span class="badge">Graduate</span><span class="badge">SMU</span></div>
+      </div>
+      <div class="edu-card">
+        <div class="degree">B.E. in Computer Science & IT</div>
+        <div class="school">Symbiosis University of Applied Sciences — Indore, India</div>
+        <div class="edu-date">Aug 2019 — Jul 2023</div>
+        <div class="badge-row"><span class="badge">Undergraduate</span><span class="badge">Symbiosis</span></div>
+      </div>
+    </div>
+
+    <h3 class="section-title reveal" style="font-size:1.4rem;margin-top:1rem">Certifications</h3>
+    <div class="certs-grid reveal">
+      <a href="https://drive.google.com/drive/folders/1AmXNKbFVLEImP2FE8_eex0BXHjGxKe9F" target="_blank" rel="noopener" class="cert-card">
+        <span class="cert-icon">🏅</span>
+        <div><span class="cert-name">Generative AI Leader</span><span class="cert-source">Google Cloud — Coursera, 2026</span></div>
+        <span class="cert-arrow">↗</span>
+      </a>
+      <a href="https://www.linkedin.com/learning/certificates/e20bcc0ac41663335da695e9e2e29af62e566f913977225f4fe60a496d22dcf0?trk=share_certificate" target="_blank" rel="noopener" class="cert-card">
+        <span class="cert-icon">🍎</span>
+        <div><span class="cert-name">Swift iOS Development</span><span class="cert-source">LinkedIn Learning</span></div>
+        <span class="cert-arrow">↗</span>
+      </a>
+      <a href="https://www.udemy.com/certificate/UC-6bffe511-943f-4fd2-b46b-4c709289d2db/" target="_blank" rel="noopener" class="cert-card">
+        <span class="cert-icon">🐍</span>
+        <div><span class="cert-name">Python Programming</span><span class="cert-source">Udemy</span></div>
+        <span class="cert-arrow">↗</span>
+      </a>
+      <a href="https://www.mygreatlearning.com/certificate/AYBKPOBG" target="_blank" rel="noopener" class="cert-card">
+        <span class="cert-icon">🎨</span>
+        <div><span class="cert-name">UI/UX Development</span><span class="cert-source">Great Learning</span></div>
+        <span class="cert-arrow">↗</span>
+      </a>
+      <a href="https://skillshop.exceedlms.com/student/award/9yY4VypLNPDdMnQe32rTNjUT" target="_blank" rel="noopener" class="cert-card">
+        <span class="cert-icon">📊</span>
+        <div><span class="cert-name">Digital Marketing Fundamentals</span><span class="cert-source">Google</span></div>
+        <span class="cert-arrow">↗</span>
+      </a>
+    </div>
+
+    <h3 class="section-title reveal" style="font-size:1.4rem;margin-top:2.5rem">Publication</h3>
+    <div class="pub-card reveal">
+      <h4>Face Recognition-based Attendance Monitoring System</h4>
+      <p>Published in METSZET Journal, Volume 8, Issue 9, September 2023<br>ISO 7021-2008 Certified &nbsp;|&nbsp; Paper ID: METSZET/4086</p>
+      <a href="https://drive.google.com/file/d/1UacRje9JqM67clMQkLj5r8dkDoRbHjd8/view" target="_blank" rel="noopener" class="paper-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
+        View Research Paper
+      </a>
+    </div>
+
+    <!-- <h3 class="section-title reveal" style="font-size:1.4rem;margin-top:2.5rem">Languages</h3>
+    <div class="lang-row reveal">
+      <div class="lang-badge">English<span>Fluent</span></div>
+      <div class="lang-badge">Hindi<span>Native</span></div>
+    </div>
+  </div> -->
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="section-sub">Whether it's a role, a collaboration, or just a conversation about tech — I'd love to hear from you.</p>
+    </div>
+    <div class="contact-wrapper reveal">
+      <div class="contact-avatar">AJ</div>
+      <div class="contact-cards">
+        <a class="contact-card" href="https://mail.google.com/mail/?view=cm&fs=1&to=ayushj@smu.edu">
+          <span class="c-icon">✉️</span>
+          <div><div class="c-label">Email</div><div class="c-value">ayushj@mail.smu.edu</div></div>
+        </a>
+        <a class="contact-card" href="tel:+19453356454">
+          <span class="c-icon">📞</span>
+          <div><div class="c-label">Phone</div><div class="c-value">+1 (945) 335-6454</div></div>
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/ayujaiswal" target="_blank" rel="noopener">
+          <span class="c-icon">🔗</span>
+          <div><div class="c-label">LinkedIn</div><div class="c-value">linkedin.com/in/ayujaiswal</div></div>
+        </a>
+        <a class="contact-card" href="#">
+          <span class="c-icon">📍</span>
+          <div><div class="c-label">Location</div><div class="c-value">Dallas, TX</div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 <span>Ayush Jaiswal</span>. All Rights Reserved.</p>
+</footer>
+
+  <script src="script.js" defer></script>
+
+</body>
+</html>
