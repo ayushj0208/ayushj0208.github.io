@@ -322,3 +322,38 @@ body.light .cursor-glow{background:radial-gradient(circle,rgba(255,122,26,.09) 0
 .section-title{position:relative;display:inline-block}
 .section-title::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:2px;transition:width .7s cubic-bezier(.22,1,.36,1)}
 .section-title.visible::after{width:60px}
+
+/* ===== ANIMATED BACKGROUND BLOBS ===== */
+.blob{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(72px);opacity:0;animation:blobDrift 10s ease-in-out infinite}
+.blob-1{width:380px;height:380px;background:var(--accent);top:-8%;left:-12%;animation-duration:12s;animation-delay:0s}
+.blob-2{width:300px;height:300px;background:var(--gold);bottom:5%;right:-10%;animation-duration:15s;animation-delay:-5s}
+.blob-3{width:260px;height:260px;background:var(--accent2);top:45%;left:60%;animation-duration:18s;animation-delay:-9s}
+@keyframes blobDrift{0%,100%{transform:translateY(0) scale(1);opacity:.07}50%{transform:translateY(-28px) scale(1.06);opacity:.11}}
+body.light .blob{filter:blur(80px)}
+body.light .blob-1{opacity:.09}body.light .blob-2{opacity:.07}
+
+/* ===== TAP RIPPLE ===== */
+.ripple-wrap{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,122,26,.25);transform:scale(0);animation:rippleOut .6s linear forwards;pointer-events:none}
+@keyframes rippleOut{to{transform:scale(4);opacity:0}}
+
+/* ===== MOBILE-SPECIFIC ANIMATIONS ===== */
+@media(hover:none){
+  /* card tap bounce */
+  .skill-card:active,.project-card:active,.timeline-card:active,.edu-card:active,.cert-card:active,.contact-card:active,.pub-card:active{transform:scale(.97);transition:transform .1s}
+  /* button press */
+  .cv-btn:active,.social-icon-btn:active,.paper-btn:active{transform:scale(.92);transition:transform .1s}
+  /* disable tilt transition conflict on touch */
+  .hero-card,.skill-card,.project-card,.timeline-card,.edu-card{transition:border-color .35s,box-shadow .35s,background .35s}
+}
+
+/* ===== HERO MOBILE PULSE ===== */
+@media(max-width:700px){
+  .hero-name{animation:heroGlow 3s ease-in-out infinite}
+  @keyframes heroGlow{0%,100%{text-shadow:0 0 20px rgba(255,122,26,0)}50%{text-shadow:0 0 40px rgba(255,122,26,.18)}}
+  .hero-tag{animation:tagPulse 4s ease-in-out infinite}
+  @keyframes tagPulse{0%,100%{box-shadow:0 0 0 0 rgba(214,168,79,0)}50%{box-shadow:0 0 0 6px rgba(214,168,79,.06)}}
+  /* slide cards from bottom with more depth on mobile */
+  .reveal{transform:translateY(40px);opacity:0}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+}

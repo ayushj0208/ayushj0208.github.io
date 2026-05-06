@@ -80,13 +80,28 @@ window.addEventListener('scroll',()=>{
   progressBar.style.width=(window.scrollY/h*100)+'%';
 },{ passive:true });
 
-/* ===== CURSOR GLOW ===== */
+/* ===== CURSOR / TOUCH GLOW ===== */
 const glowEl=document.getElementById('cursorGlow');
 let glowVisible=false;
-document.addEventListener('mousemove',e=>{
-  glowEl.style.left=e.clientX+'px';
-  glowEl.style.top=e.clientY+'px';
-  if(!glowVisible){glowEl.style.opacity='1';glowVisible=true}
+function moveGlow(x,y){glowEl.style.left=x+'px';glowEl.style.top=y+'px';if(!glowVisible){glowEl.style.opacity='1';glowVisible=true}}
+document.addEventListener('mousemove',e=>moveGlow(e.clientX,e.clientY));
+document.addEventListener('touchmove',e=>{const t=e.touches[0];moveGlow(t.clientX,t.clientY);mx=t.clientX;my=t.clientY},{passive:true});
+document.addEventListener('touchstart',e=>{const t=e.touches[0];mx=t.clientX;my=t.clientY},{passive:true});
+
+/* ===== TAP RIPPLE ===== */
+function spawnRipple(x,y,el){
+  const r=el.getBoundingClientRect();
+  const size=Math.max(r.width,r.height);
+  const span=document.createElement('span');
+  span.className='ripple';
+  span.style.cssText=`width:${size}px;height:${size}px;left:${x-r.left-size/2}px;top:${y-r.top-size/2}px`;
+  el.classList.add('ripple-wrap');
+  el.appendChild(span);
+  span.addEventListener('animationend',()=>span.remove());
+}
+document.querySelectorAll('.skill-card,.project-card,.cert-card,.contact-card,.cv-btn,.social-icon-btn,.paper-btn,.edu-card,.timeline-card').forEach(el=>{
+  el.addEventListener('touchstart',e=>{const t=e.touches[0];spawnRipple(t.clientX,t.clientY,el)},{passive:true});
+  el.addEventListener('click',e=>spawnRipple(e.clientX,e.clientY,el));
 });
 
 /* ===== STAT COUNTER ===== */
