@@ -104,17 +104,6 @@ document.querySelectorAll('.skill-card,.project-card,.cert-card,.contact-card,.c
   el.addEventListener('click',e=>spawnRipple(e.clientX,e.clientY,el));
 });
 
-/* ===== STAT COUNTER ===== */
-const countObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(!e.isIntersecting) return;
-    const el=e.target,target=+el.dataset.count,suffix=el.dataset.suffix||'';
-    let cur=0;const step=Math.max(1,Math.ceil(target/30));
-    const t=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=cur+suffix;if(cur>=target)clearInterval(t)},50);
-    countObs.unobserve(el);
-  });
-},{threshold:.6});
-document.querySelectorAll('.stat-num[data-count]').forEach(el=>countObs.observe(el));
 
 /* ===== 3D CARD TILT ===== */
 document.querySelectorAll('.hero-card,.skill-card,.project-card,.timeline-card,.edu-card').forEach(card=>{
@@ -150,7 +139,7 @@ const activeObs=new IntersectionObserver(entries=>{
 },{threshold:.35,rootMargin:'-70px 0px -40% 0px'});
 allSections.forEach(s=>activeObs.observe(s));
 
-/* ===== REVEAL + SKILL BARS ===== */
-const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');e.target.querySelectorAll('.skill-bar').forEach(b=>b.classList.add('animate'))}})},{threshold:.15});
+/* ===== REVEAL ===== */
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})},{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 document.querySelectorAll('.section-title').forEach(el=>obs.observe(el));
